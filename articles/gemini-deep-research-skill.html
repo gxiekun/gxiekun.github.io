@@ -16,33 +16,69 @@
 }
 </script>
 <style>
-  :root{--bg:#FAF7F0; --ink:#141310; --muted:#6E6A5E; --line:#E3DCCB; --gold:#C79A3B; --card:#FFFFFF}
+  :root{
+    --ink-900:#12110E; --ink:#1A1915; --paper:#FAF7F0; --paper-2:#F3EEE2;
+    --gold:#C79A3B; --gold-soft:#E7CF9B; --muted:#6E6A5E;
+    --line:#E3DCCB; --line-dark:#2C2A24;
+  }
   *{margin:0;padding:0;box-sizing:border-box}
-  body{background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.9}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    line-height:1.9;-webkit-font-smoothing:antialiased}
+  .serif{font-family:"Songti SC","STSong","Noto Serif SC",serif}
+  a{color:inherit;text-decoration:none}
   .wrap{max-width:760px;margin:0 auto;padding:0 24px}
-  header{padding:28px 0;border-bottom:1px solid var(--line)}
-  header a{color:var(--muted);text-decoration:none;font-size:14px}
-  header a:hover{color:var(--gold)}
-  article{padding:48px 0 64px}
-  h1{font-size:30px;line-height:1.45;font-weight:800;letter-spacing:.5px}
-  .meta{margin-top:14px;color:var(--muted);font-size:14px}
-  .body{margin-top:32px;font-size:17px;color:#2A2822}
+  #bar{position:fixed;top:0;left:0;height:2.5px;background:var(--gold);width:0;z-index:60}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(18,17,14,.92);backdrop-filter:blur(8px)}
+  .nav{max-width:1120px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:11px;color:var(--paper);font-weight:700;font-size:15px}
+  .brand img.av{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold)}
+  .brand small{display:block;font-weight:400;font-size:10.5px;color:#A79F8A;letter-spacing:.22em}
+  .nav .back{font-size:13.5px;color:#CFC9B8}
+  .nav .back:hover{color:var(--gold-soft)}
+
+  article{padding:64px 0 72px}
+  .kicker{font-size:12.5px;letter-spacing:.32em;color:var(--gold);font-weight:700}
+  .kicker::before{content:"";display:inline-block;width:42px;height:1px;background:var(--gold);vertical-align:middle;margin-right:14px}
+  h1{font-size:33px;line-height:1.5;font-weight:900;margin-top:20px}
+  .meta{margin-top:18px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:14px}
+  .meta::after{content:"";flex:1;height:1px;background:var(--line)}
+  .body{margin-top:36px;font-size:17px;color:#2A2822}
   .body p{margin:0 0 20px}
-  .body h3{font-size:19px;margin:34px 0 12px;color:var(--ink)}
+  .body h3{font-size:20px;margin:40px 0 14px;color:var(--ink);padding-left:14px;border-left:3px solid var(--gold);line-height:1.5}
   .body ol{margin:0 0 20px 22px}
   .body li{margin-bottom:8px}
-  .note{margin-top:40px;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:15px;color:var(--muted)}
-  .note a{color:var(--gold);text-decoration:none}
-  footer{padding:26px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  .body li::marker{color:var(--gold);font-weight:700}
+  .note{margin-top:44px;padding:20px 22px;background:#fff;border:1px solid var(--line);border-top:2.5px solid var(--gold);border-radius:10px;font-size:15px;color:var(--muted)}
+  .note a{color:var(--gold);font-weight:700}
+  .tohome{display:inline-block;margin-top:34px;font-size:14.5px;font-weight:700;color:var(--ink)}
+  .tohome:hover{color:var(--gold)}
+
+  footer{background:var(--ink-900);color:#A79F8A;padding:36px 0 42px;font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer b{color:var(--paper)}
+  @media (max-width:640px){ h1{font-size:27px} article{padding:44px 0 56px} }
 </style>
 </head>
 <body>
-<header><div class="wrap"><a href="/">← 爱折腾的昆哥 · kungeai.com</a></div></header>
+<div id="bar"></div>
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="/">
+      <img class="av" src="https://github.com/gxiekun.png" alt="昆哥头像">
+      <span>爱折腾的昆哥<small>KUNGEAI.COM</small></span>
+    </a>
+    <a class="back" href="/">← 回到首页</a>
+  </div>
+</header>
 <main class="wrap">
 <article>
-  <h1>我用 Gemini 深度调研做了个 Skill，给它一本书，它写一条 3 分半的带货脚本</h1>
-  <div class="meta">2026-11-26 · 首发于 X（@gxiekun）</div>
-  <div class="body">
+  <div class="kicker">文章 · AI 实测</div>
+  <h1 class="serif">我用 Gemini 深度调研做了个 Skill，给它一本书，它写一条 3 分半的带货脚本</h1>
+  <div class="meta"><span>2026-11-26</span><span>·</span><span>首发于 X（@gxiekun）</span></div>
+<div class="body">
     <p>给它一本书，它还你一条 3 分半钟的口播脚本——带封面提示词，带金句收尾，连这一轮要测什么都给你写好了。</p>
     <p>这个东西叫「读书故事脚本」，是我今天用 Gemini 的深度调研造出来的一个 Skill。全程没写一行代码，API 一分钱没花。</p>
     <p>我做它是为了给自己的视频号读书号供稿。以前每条脚本都从零憋，现在把人物和书名给它，它按头部读书账号的爆款结构直接出稿。</p>
@@ -75,9 +111,23 @@
     <p>换个赛道照样成立：探店、选品、做课，先摸清头部怎么打，再把打法做成工具，量产的是内容，沉淀的是资产。这种赛道调研以前是调研机构按份收费的活，现在一个订阅就跑得动，缺的只是把它接进生产链的这一步。</p>
     <p>这条脚本接下来会做成视频发出去，数据回来我再对账。</p>
   </div>
-  <div class="note">成品视频（曾国藩·靖港兵败）和讨论都在 X 原帖里：<a href="https://x.com/gxiekun" target="_blank" rel="noopener">x.com/gxiekun</a>。这个 Skill 的下一篇续作：给它一本书，它直接还我一条成品视频。</div>
+<div class="note">成品视频（曾国藩·靖港兵败）和讨论都在 X 原帖里：<a href="https://x.com/gxiekun" target="_blank" rel="noopener">x.com/gxiekun</a>。这个 Skill 的下一篇续作：给它一本书，它直接还我一条成品视频。</div>
+  <a class="tohome" href="/">← 回到首页，看更多实测</a>
 </article>
 </main>
-<footer><div class="wrap">© 2026 爱折腾的昆哥 · kungeai.com · 只发自己真跑过的东西。</div></footer>
+<footer>
+  <div class="wrap">
+    <span><b>© 2026 爱折腾的昆哥</b> · kungeai.com</span>
+    <span>只发自己真跑过的东西。</span>
+  </div>
+</footer>
+<script>
+  var bar=document.getElementById('bar');
+  addEventListener('scroll',function(){
+    var h=document.documentElement;
+    var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width=(p*100)+'%';
+  },{passive:true});
+</script>
 </body>
 </html>
