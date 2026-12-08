@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>记账软件不好用，我用 Beancount + Fava 给自己拼了一个 · 爱折腾的昆哥</title>
+<meta name="description" content="市面记账软件要么要会员、要么数据在别人服务器上：拿 Beancount + Fava 自己拼了一个知微账本——复式记账、中文界面、本地加密、三台 Mac 共用一份账本，两天跑通，坑全记下来了。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="记账软件不好用，我用 Beancount + Fava 给自己拼了一个">
+<meta property="og:image" content="https://kungeai.com/avatar.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "记账软件不好用，我用 Beancount + Fava 给自己拼了一个",
+  "author": {"@type": "Person", "name": "爱折腾的昆哥", "url": "https://kungeai.com/"},
+  "datePublished": "2026-12-08",
+  "mainEntityOfPage": "https://kungeai.com/articles/zhiwei-ledger.html"
+}
+</script>
+<style>
+  :root{
+    --ink-900:#12110E; --ink:#1A1915; --paper:#FAF7F0; --paper-2:#F3EEE2;
+    --gold:#C79A3B; --gold-soft:#E7CF9B; --muted:#6E6A5E;
+    --line:#E3DCCB; --line-dark:#2C2A24;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    line-height:1.9;-webkit-font-smoothing:antialiased}
+  .serif{font-family:"Songti SC","STSong","Noto Serif SC",serif}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+  #bar{position:fixed;top:0;left:0;height:2.5px;background:var(--gold);width:0;z-index:60}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(18,17,14,.92);backdrop-filter:blur(8px)}
+  .nav{max-width:1120px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:11px;color:var(--paper);font-weight:700;font-size:15px}
+  .brand img.av{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold)}
+  .brand small{display:block;font-weight:400;font-size:10.5px;color:#A79F8A;letter-spacing:.22em}
+  .nav .back{font-size:13.5px;color:#CFC9B8}
+  .nav .back:hover{color:var(--gold-soft)}
+
+  article{padding:64px 0 72px}
+  .kicker{font-size:12.5px;letter-spacing:.32em;color:var(--gold);font-weight:700}
+  .kicker::before{content:"";display:inline-block;width:42px;height:1px;background:var(--gold);vertical-align:middle;margin-right:14px}
+  h1{font-size:33px;line-height:1.5;font-weight:900;margin-top:20px}
+  .meta{margin-top:18px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:14px}
+  .meta::after{content:"";flex:1;height:1px;background:var(--line)}
+  .body{margin-top:36px;font-size:17px;color:#2A2822}
+  .body p{margin:0 0 20px}
+  .body h3{font-size:20px;margin:40px 0 14px;color:var(--ink);padding-left:14px;border-left:3px solid var(--gold);line-height:1.5}
+  .body ol,.body ul{margin:0 0 20px 22px}
+  .body li{margin-bottom:8px}
+  .body li::marker{color:var(--gold);font-weight:700}
+  .body figure{margin:28px 0}
+  .body figure img{max-width:100%;height:auto;display:block;margin:0 auto;border:1px solid var(--line);border-radius:10px}
+  .body figcaption{margin-top:10px;text-align:center;font-size:13.5px;color:var(--muted)}
+  .body p a{color:var(--gold);font-weight:700}
+  .note{margin-top:44px;padding:20px 22px;background:#fff;border:1px solid var(--line);border-top:2.5px solid var(--gold);border-radius:10px;font-size:15px;color:var(--muted)}
+  .note a{color:var(--gold);font-weight:700}
+  .tohome{display:inline-block;margin-top:34px;font-size:14.5px;font-weight:700;color:var(--ink)}
+  .tohome:hover{color:var(--gold)}
+
+  footer{background:var(--ink-900);color:#A79F8A;padding:36px 0 42px;font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer b{color:var(--paper)}
+  @media (max-width:640px){ h1{font-size:27px} article{padding:44px 0 56px} }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="/">
+      <img class="av" src="https://github.com/gxiekun.png" alt="昆哥头像">
+      <span>爱折腾的昆哥<small>KUNGEAI.COM</small></span>
+    </a>
+    <a class="back" href="/">← 回到首页</a>
+  </div>
+</header>
+<main class="wrap">
+<article>
+  <div class="kicker">文章 · AI 实测</div>
+  <h1 class="serif">记账软件不好用，我用 Beancount + Fava 给自己拼了一个</h1>
+  <div class="meta"><span>2026-12-08</span><span>·</span><span>首发于 X（@gxiekun）</span></div>
+<div class="body">
+    <p>现在我的启动台里躺着一个自己的记账 App，叫知微账本。</p>
+    <p>双击先验指纹，打开就是资产负债表、损益表、日记账：账户按大家的使用习惯预置好了，能想到的项目都写了进去，银行卡、房贷、车贷、私人借款各归各位，有多少钱、欠多少钱、净资产多少，一眼看清。账本加密后存在我自己的云上，三台 Mac 共用一份，云上存的只是乱码，别人拿到也看不懂。</p>
+    <p>「知微」这两个字，出自「见微知著」的典故：《韩非子·说林上》说「圣人见微以知萌，见端以知末」，《礼记·中庸》也讲「莫显乎微」。起这个名字，存了四层意思：</p>
+    <p>一是<strong>见微知著</strong>。家庭财务最怕糊涂账：每天几十块的买菜、油费、订阅、利息，单看零碎，一年加起来就是大头。每一笔细微流水都记下来，年底打开损益表和资产负债表，整个家的资金流向，一清二楚。</p>
+    <p>二是<strong>防微杜渐</strong>。把房贷拆成本金和利息分开记，公司垫资单独隔离，日常餐饮和外出旅游分开——在细微处先把边界划清，哪项支出冒头超支，第一时间就能察觉、调整。</p>
+    <p>三是<strong>「微」也是轻</strong>。整套系统就建在一个纯文本账本上，没有臃肿的数据库，没有用不上的功能，几百 KB 能装下好几年的账。小而精，轻而稳。</p>
+    <p>四是<strong>低调</strong>。「知微账本」放在桌面上，看着更像一个读书或数据分析的工具，不露财气——财务隐私，先从名字上就不显眼。</p>
+    <p>它是拿两个开源项目 Beancount + Fava 拼的，从 12 月 4 日晚上开始，到 12 月 5 日下午跑通。这篇主要记两件事：一是它和市面上的记账软件到底差在哪；二是我这个没什么财务知识的人，两天里怎么把它拼出来、踩了哪些坑——想自己搭一套的，照着能少走弯路。</p>
+    <h3>一、为什么不用现成的</h3>
+    <p>市面上的记账软件我都试过，要么要会员，要么数据在别人服务器上，要么分类死板改不了。</p>
+    <p>我没有什么财务知识，但我知道我要什么：</p>
+    <ol>
+      <li>数据是我的，存在我自己的云上，不在别人手里</li>
+      <li>打开要验身份，别人拿到我电脑也打不开</li>
+      <li>界面要是中文的，账户、按钮、报表，一眼能看懂</li>
+      <li>三台 Mac 都能用，改一笔，别的地方也能看到</li>
+    </ol>
+    <p>现成的软件没有一个同时满足这四条，那就自己搭。</p>
+    <h3>二、它和别的记账软件，差在哪</h3>
+    <p>拼它之前我把市面上的记账软件试了一圈，最后决定自己搭，差的就是这几条：</p>
+    <p><strong>数据在自己手里。</strong> 账本就是一个纯文本文件，加密后存在我自己的云上。市面软件的数据在厂商服务器上，还是明文——哪天停服了，你的账能不能导出来都不好说。我的账本，就算软件没了，拿个文本编辑器照样打开。</p>
+    <p><strong>是正经记账，不是流水账。</strong> 底子是 Beancount 的复式记账——就是企业做账用的那套方法。普通记账 App 记的是流水：今天吃饭花了 30，写一行，完事。复式记账要求每一笔钱都记清从哪来、到哪去，两边同时记：工资到账 10000，银行卡 +10000，工资收入那边就 −10000；还房贷 5000，银行卡 −5000，对面拆成房贷本金和利息两笔，一分不差。所有账加起来，借和贷永远相等；哪天不相等，就是有一笔写错了，系统当场报错。流水账记错了没人知道，复式账想藏都藏不住。资产负债表、损益表、日记账、试算表都是现成的，赚了多少、花在哪、欠多少，不用自己算。</p>
+    <p><strong>想改什么，自己改。</strong> 新开一张卡、新借一笔钱、新加一个支出类目，改一行配置就行。市面软件的分类是死的，想多分一类，要么不行，要么得开会员。</p>
+    <p><strong>没有会员，没有广告。</strong> 开源项目拼的，不订阅、不弹窗，成本就是我自己那点云存储。</p>
+    <p>代价也有：默认全是英文，界面也丑，还得自己动手拼。后面几节记的，全是付这个代价的过程。</p>
+    <h3>三、同步：第一个大坑在阿里云 OSS</h3>
+    <p>数据存在阿里云 OSS 上，私有，禁止公开访问，版本控制和服务端加密都开了。同步脚本是我自己写的：上传、下载、同步、比对哈希，冲突不覆盖，先备份。</p>
+    <p>坑出在同步用的子账号权限上。我一开始按直觉写了列桶的权限，同步一直报 403，说这个桶不属于你。查了官方文档才明白：列文件要用「列对象」的权限、配整个桶；读写文件是读、写、删对象的权限，配桶下面所有文件。改完才通。</p>
+    <p>第一次同步成功是 12 月 5 日凌晨，本地 3 个文件全传上去了，状态显示一致。那一刻才算打通。</p>
+    <h3>四、汉化：改到 v10 才像样</h3>
+    <p>Fava 自带中文翻译大概 150 条，侧边栏、按钮能看，但很多地方还是英文：</p>
+    <ul>
+      <li>选项页：24 个 Fava 选项 + 36 个 Beancount 选项，键名和 True / False 全是英文</li>
+      <li>持仓页表头：units、book_value、market_value，全是英文</li>
+      <li>日记账、统计页：fava-extension、Balance、Close 这些，没人知道是什么意思</li>
+      <li>筛选按钮就一个 *、一个!，更没人看得懂</li>
+    </ul>
+    <p>我一版一版改，改到 v10：选项页翻成中文名（英文原名），持仓表头翻成单位数量、账面价值、市场价值，筛选按钮翻成已确认、待核对、对账，顺手把界面也美化了——圆角、留白、阴影，侧边栏选中是绿底白字。银行卡按尾号建账户，房贷、车贷、私人借款这些项目也都预置好了，资产负债表里终于能一眼分清哪张是哪张。</p>
+    <p>我没有财务知识，边做边学：权益为什么是负数，期初余额怎么填，试算表是干什么的——这些都贴着我自己的账本学会了。</p>
+    <h3>五、加密：两层，缺一层都不行</h3>
+    <p>这是我最在意的部分。</p>
+    <p><strong>第一层，开机验证。</strong> 做成一个真正的 Mac App，装进启动台，双击先验 Mac 开机密码 / 指纹，每台用自己的，不用再记一个新密码。别人拿到我的电脑，打不开这个 App，就看不到账本。</p>
+    <p><strong>第二层，数据加密。</strong> 数据传到云上之前，先在本地加密，云上只剩乱码。OSS 是私有的，别人打不开，但文件本身如果是明文，云厂商技术上是能看见的；本地加密之后，它看见的也只是一堆乱码。加密用 AES-256，密码存在 Mac 的钥匙串里，系统验证过了才自动取出来，下载回来自动解密，保存上传自动加密。</p>
+    <p>摩擦力我只接受一次：打开时验一次指纹，加密密码只在第一次设的时候输一次，以后不用再输。同步用的密钥同理，第一次输一次，存进钥匙串。</p>
+    <p>有一条要提醒：加密密码丢了，云上的加密备份就打不开了，这个密码得另外找个地方备份好。</p>
+    <h3>六、做成 App：图标死活换不上</h3>
+    <p>应用一开始叫「个人记账」，图标还是系统那个卷轴。我给它改名知微账本，又画了一个苹果风格的图标：绿底，白账本，上面一个 ¥。</p>
+    <p>改完名，图标死活换不成功。查了才发现，旧应用包里有个资源文件，还存着旧卷轴图标，配置文件里还有个指向它的名字，Finder 根本不看我新放的图标。把那两个旧的删掉，只留一个新图标源，再刷新 Finder，才换过来。</p>
+    <p>桌面上那个旧快捷方式只是快捷方式，删了不影响应用——这种小坑，不踩一遍真不知道。</p>
+    <h3>七、一个文件，拷到哪台都能用</h3>
+    <p>第一版还是个启动器，程序和账本都在项目文件夹里，只拷应用跑不起来。我要的是其他 App 那样：一个文件，拷过去就能用。</p>
+    <p>第二版就这么改了：程序和依赖都塞进应用包里；账本不在包里，放在系统应用数据文件夹里，删了应用账本还在；密钥也不在包里，只在钥匙串里。</p>
+    <p>新电脑上第一次打开，输一次密钥和加密密码，它就自动从云上把账本下载下来。账本本来就在云上，所以合得起来。</p>
+    <h3>八、第一次启动，连踩两个坑</h3>
+    <p>第二版第一次打开，设加密密码、输密钥的框都弹了，也都存进了钥匙串。然后就失败了——复制账本那步被系统拦住。</p>
+    <p>原因是要从项目文件夹复制账本，系统没给知微账本「完全磁盘访问权限」。去系统设置 → 隐私与安全性 → 完全磁盘访问权限，把知微账本加进去，才能复制。</p>
+    <p>更坑的是后手：第一次复制失败，留下了一个空的账本文件夹，第二次打开以为账本已经搬过来了，直接跳过复制去同步，结果本地和云上都没有账本，报「云端还没有加密账本」。修了启动器——检查账本文件在不在，不在就重试——才过去。</p>
+    <p>最后系统弹「允许管理员访问由 bash 启动的脚本吗」，点允许，再点「同步并退出」，账本加密传到云上，终于跑通。</p>
+    <p>新电脑上没有复制这一步，直接从云上下载，不会踩这个坑。但前提是第一台电脑上先完成一次上传。</p>
+    <h3>九、退出逻辑改了三版，还逼出一个藏了很久的 bug</h3>
+    <p>退出的逻辑改了三版，每一版都是被我一句「这不对」推翻的。</p>
+    <p>第一版，打开账本就弹退出框，点了同步并退出，浏览器标签页还留在那儿没关；关标签页时又什么都不发生。逻辑是反的。</p>
+    <p>第二版改成要点两次启动：记完账关标签页，再点一次应用，才弹退出框。我说这太反人类了——正常应该是点关闭就弹窗，同步上传后关闭，而不是要点两次启动。</p>
+    <p>第三版才对：页面右下角多一个绿色的「同步并退出」按钮，点它会问你要不要同步，点了就传，传完页面告诉你已同步；直接关标签页也行，浏览器弹自带的离开确认，点了离开就自动上传，15 秒后关掉服务。现代浏览器不让网页在关页面时弹自己的弹窗，所以关标签页那一下只能用浏览器自带的确认框，按钮那条路才是主路。</p>
+    <p>这一版还逼出一个躲了很久的 bug：改完退出，第一次真正把 Fava 关干净，再打开就起不来了，报「Fava 启动失败」。</p>
+    <p>查日志才发现，启动器一直用 <code>python -m fava</code> 起服务，但 fava 1.31 的包里根本没有主入口，这个命令永远失败。之前一直没暴露，是因为 Fava 当时已经在跑了，启动器直接用现成的，从没走过冷启动。改成用虚拟环境里的 <code>bin/fava</code> 脚本启动，冷启动才通。退出修好了，才把启动的 bug 逼出来。</p>
+    <p>整个过程从 12 月 4 日晚上到 12 月 5 日下午。不是什么大项目，就是把开源的东西，按自己的样子拼起来，再把每一个坑都填上。</p>
+    <p>记账这件事，工具顺手了，才记得下去。</p>
+    <p>两个开源项目的地址，账本底子和界面都是它们的：<br>
+    Beancount：<a href="https://github.com/beancount/beancount" target="_blank" rel="noopener">https://github.com/beancount/beancount</a><br>
+    Fava：<a href="https://github.com/beancount/fava" target="_blank" rel="noopener">https://github.com/beancount/fava</a></p>
+    <p>同步和加密是我在它们上面自己加的。想搭同款的，坑都在正文里，先看第八、九节再动手。</p>
+  </div>
+<div class="note">本文首发于 X，原文在此：<a href="https://x.com/gxiekun/status/2130293072936489096" target="_blank" rel="noopener">x.com/gxiekun/status/2130293072936489096</a>，讨论也在原帖里。</div>
+  <a class="tohome" href="/">← 回到首页，看更多实测</a>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <span><b>© 2026 爱折腾的昆哥</b> · kungeai.com</span>
+    <span>只发自己真跑过的东西。</span>
+  </div>
+</footer>
+<script>
+  var bar=document.getElementById('bar');
+  addEventListener('scroll',function(){
+    var h=document.documentElement;
+    var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width=(p*100)+'%';
+  },{passive:true});
+</script>
+</body>
+</html>

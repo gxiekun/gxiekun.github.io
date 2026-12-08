@@ -17,6 +17,7 @@
 
 ## 文章
 
+- [记账软件不好用，我用 Beancount + Fava 给自己拼了一个](https://kungeai.com/articles/zhiwei-ledger.html)（2026-12-08）：拿 Beancount + Fava 拼出个人记账 App「知微账本」——复式记账、中文界面、本地 AES-256 加密、阿里云 OSS 同步、三台 Mac 共用一份账本；含 OSS 权限、汉化、图标、冷启动等踩坑全记录。首发于 X：https://x.com/gxiekun/status/2130293072936489096
 - [我用 Gemini 深度调研做了个 Skill，给它一本书，它写一条 3 分半的带货脚本](https://kungeai.com/articles/gemini-deep-research-skill.html)（2026-11-26）：用 Gemini Deep Research 按架构、原理、迭代三层调研读书带货赛道，把报告打包成「读书故事脚本」Skill，当场写出曾国藩带货脚本；全程未写代码、未花 API 费用。
 
 ## 链接
