@@ -23,6 +23,7 @@
 ## 链接
 
 - 个人网站：https://kungeai.com
+- 个人简介：https://kungeai.com/about.html
 - X（Twitter）：https://x.com/gxiekun
 - GitHub：https://github.com/gxiekun
 - Facebook：https://www.facebook.com/gxiekun

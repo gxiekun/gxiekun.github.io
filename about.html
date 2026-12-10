@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于昆哥 · 爱折腾的昆哥</title>
+<meta name="description" content="爱折腾的昆哥的个人简介：非科班出身，喜欢前沿科技，平时有自己的工作，下班后学 AI、把想法做成工具。">
+<style>
+  :root{
+    --ink-900:#12110E; --ink:#1A1915; --paper:#FAF7F0; --paper-2:#F3EEE2;
+    --gold:#C79A3B; --gold-soft:#E7CF9B; --muted:#6E6A5E;
+    --line:#E3DCCB; --line-dark:#2C2A24;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .serif{font-family:"Songti SC","STSong","Noto Serif SC",serif}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  .narrow{max-width:800px;margin:0 auto;padding:0 28px}
+
+  /* 导航 */
+  header.site{position:sticky;top:0;z-index:50;background:rgba(18,17,14,.92);backdrop-filter:blur(8px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:12px;color:var(--paper);font-weight:700;font-size:16px}
+  .brand img.av{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold)}
+  .brand small{display:block;font-weight:400;font-size:11px;color:#A79F8A;letter-spacing:.22em}
+  .nav-links{display:flex;gap:28px;font-size:14px;color:#CFC9B8}
+  .nav-links a:hover{color:var(--gold-soft)}
+  .nav-cta{border:1px solid var(--gold);color:var(--gold-soft);border-radius:999px;padding:7px 18px;font-size:13.5px;font-weight:700}
+  .nav-cta:hover{background:var(--gold);color:var(--ink-900)}
+
+  /* 正文 */
+  main{padding:72px 0 88px}
+  .kicker{font-size:12.5px;letter-spacing:.35em;color:var(--gold);font-weight:700;margin-bottom:22px}
+  .kicker::before{content:"";display:inline-block;width:42px;height:1px;background:var(--gold);vertical-align:middle;margin-right:14px}
+  h1{font-size:38px;line-height:1.35;font-weight:900;margin-bottom:14px}
+  .rule{width:48px;height:1.5px;background:var(--gold);margin:26px 0 34px}
+  .prose p{font-size:17px;line-height:1.95;color:#2A2822;margin-bottom:26px}
+  .prose p a{color:var(--gold);font-weight:700;border-bottom:1px solid var(--gold-soft)}
+  .prose p a:hover{opacity:.75}
+
+  footer{background:var(--ink-900);color:#A79F8A;padding:40px 0 48px;font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer b{color:var(--paper)}
+
+  @media (max-width:820px){
+    .nav-links{display:none}
+    main{padding:52px 0 64px}
+    h1{font-size:30px}
+    .prose p{font-size:16px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://kungeai.com/about.html",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "爱折腾的昆哥",
+    "alternateName": "昆哥",
+    "url": "https://kungeai.com/",
+    "image": "https://github.com/gxiekun.png",
+    "description": "开发和系统落地是老本行：本地化部署、n8n 自动化、商家定制系统。现在用 AI 做内容、做创作者，凡所发布，皆经亲测。",
+    "knowsAbout": ["AI 工具实测", "本地化部署", "n8n 自动化", "商家定制系统"],
+    "sameAs": [
+      "https://x.com/gxiekun",
+      "https://github.com/gxiekun",
+      "https://www.facebook.com/gxiekun",
+      "https://www.instagram.com/xiekungeng"
+    ]
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="/">
+      <img class="av" src="https://github.com/gxiekun.png" alt="昆哥头像">
+      <span>爱折腾的昆哥<small>KUNGEAI.COM</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="/#do">能做什么</a>
+      <a href="/#doing">在做的事</a>
+      <a href="/#articles">文章</a>
+      <a href="/#platforms">平台</a>
+      <a href="/about.html">关于</a>
+    </nav>
+    <a class="nav-cta" href="https://x.com/gxiekun" target="_blank" rel="noopener">在 X 上关注</a>
+  </div>
+</header>
+
+<main>
+  <div class="narrow">
+    <div class="kicker">ABOUT</div>
+    <h1 class="serif">关于昆哥</h1>
+    <div class="rule"></div>
+    <div class="prose">
+      <p>我叫昆哥。平时有自己的工作，下班后折腾 AI — 这个站记的，就是我下班后学 AI、动手做东西的这些事。</p>
+      <p>我不是科班出身，但一直喜欢前沿科技。以前有想法，受限于技术门槛，做不出来。近年来人工智能快速发展，非科班出身的人也能把想法做成工具，我就是这样开始的。</p>
+      <p>开始之后，陆续做了一些东西：用 n8n 搭工作流，提高工作效率；用 Codex 等工具开发 Web 系统，做过 Web 办公系统和个人记账工具；也做一些 Skill 出售，用 AI 做自媒体，偶尔接一些小工具的开发。</p>
+      <p>不上班的时候，我喜欢玩玩摄影，也喜欢骑上摩托车兜兜风。</p>
+      <p>我在这些地方：<a href="https://x.com/gxiekun" target="_blank" rel="noopener">X</a>、<a href="https://github.com/gxiekun" target="_blank" rel="noopener">GitHub</a>、<a href="https://www.facebook.com/gxiekun" target="_blank" rel="noopener">Facebook</a> 都是 @gxiekun，<a href="https://www.instagram.com/xiekungeng" target="_blank" rel="noopener">Instagram</a> 是 @xiekungeng。</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>© 2026 爱折腾的昆哥</b> · kungeai.com</span>
+    <span>凡所发布，皆经亲测。</span>
+  </div>
+</footer>
+
+</body>
+</html>
