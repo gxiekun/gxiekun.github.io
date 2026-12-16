@@ -1,24 +1,26 @@
 # 爱折腾的昆哥（kungeai.com）
 
-> 爱折腾的昆哥：开发和系统落地是老本行（本地化部署、n8n 自动化、商家定制系统），现在用 AI 做内容、做创作者。只发自己真跑过的东西。
+> 爱折腾的昆哥：用 AI 做内容、做创作者。发 AI 使用技巧、本地部署实测，和亲手做的 Skill 与工具。只发自己真跑过的东西，凡所发布，皆经亲手实测。
 
 ## 能做什么
 
-- AI 工具实测与开发：把 AI 工具和开源项目真跑一遍，给出能落地的结论
-- 本地化部署：把 AI 工具、自动化流程部署到自己的电脑和服务器上，数据不出本地
-- n8n 自动化：用 n8n 串联业务流程，减少重复人工
-- 商家定制系统：给商家做定制化业务系统，把 AI 接进真实生意
+- AI 使用技巧：国内能用的 AI 工具怎么用、坑在哪，步骤写全，照着能复现
+- 本地部署实测：把 AI 工具部署到自己的电脑上，数据不出本机，如本地 Faster-Whisper 录音转文字
+- Skill 与工具：亲手做的 WorkBuddy Skill、测评站和实用工具
+- 前沿雷达：新模型、新工具先筛一遍，再说值不值得追
 
 ## 在做的事
 
-- X 账号重启：@gxiekun「爱折腾的昆哥」，记录从零开通创作者的过程
-- MBTI 测评站：亲手复刻的在线测评站 https://gxiekun.github.io/mbti-stage-test/
+- 小红书 AI 频道「爱折腾的昆哥」：AI 使用技巧与复现教程
+- 多维测评 weiduce.com：性格、职业、思维测评
 - 茂远读书日记：视频号图书账号，用人物故事讲书
+- X 账号 @gxiekun「爱折腾的昆哥」
 
 ## 文章
 
-- [记账软件不好用，我用 Beancount + Fava 给自己拼了一个](https://kungeai.com/articles/zhiwei-ledger.html)（2026-12-08）：拿 Beancount + Fava 拼出个人记账 App「知微账本」——复式记账、中文界面、本地 AES-256 加密、阿里云 OSS 同步、三台 Mac 共用一份账本；含 OSS 权限、汉化、图标、冷启动等踩坑全记录。首发于 X：https://x.com/gxiekun/status/2130293072936489096
-- [我用 Gemini 深度调研做了个 Skill，给它一本书，它写一条 3 分半的带货脚本](https://kungeai.com/articles/gemini-deep-research-skill.html)（2026-11-26）：用 Gemini Deep Research 按架构、原理、迭代三层调研读书带货赛道，把报告打包成「读书故事脚本」Skill，当场写出曾国藩带货脚本；全程未写代码、未花 API 费用。
+- [录音不出本机：本地 Faster-Whisper + Concat 自动剪辑安装实录](https://kungeai.com/articles/local-whisper-concat.html)（2026-12-15）：本地部署 Faster-Whisper 把录音转成带时间戳的文字，数据不出本机；含模型直链下载、版本锁定、Concat 接 Codex MCP 自动剪辑全记录。
+- [记账软件不好用，我用 Beancount + Fava 给自己拼了一个](https://kungeai.com/articles/zhiwei-ledger.html)（2026-12-08）：拿 Beancount + Fava 拼出个人记账 App「知微账本」。
+- [我用 Gemini 深度调研做了个 Skill，给它一本书，它写一条 3 分半的带货脚本](https://kungeai.com/articles/gemini-deep-research-skill.html)（2026-11-26）：用 Gemini Deep Research 调研读书带货赛道，把报告打包成 Skill。
 
 ## 链接
 
