@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>录音不出本机：本地 Faster-Whisper + Concat 自动剪辑安装实录 · 爱折腾的昆哥</title>
+<meta name="description" content="录音转文字不想上传云端：本地装 Faster-Whisper（large-v3）出带时间戳的 txt，再装开源剪辑 Concat，接 Codex MCP 让 AI 自动剪。2026-12-15 当天实装全记录，命令、版本锁定和踩坑解法全写清，照着能复现。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="录音不出本机：本地 Faster-Whisper + Concat 自动剪辑安装实录">
+<meta property="og:description" content="录音转文字不想上传云端：本地装 Faster-Whisper（large-v3）出带时间戳的 txt，再装开源剪辑 Concat，接 Codex MCP 让 AI 自动剪。2026-12-15 当天实装全记录，命令、版本锁定和踩坑解法全写清，照着能复现。">
+<meta property="og:image" content="https://kungeai.com/avatar.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "录音不出本机：本地 Faster-Whisper + Concat 自动剪辑安装实录",
+  "author": {"@type": "Person", "name": "爱折腾的昆哥", "url": "https://kungeai.com/"},
+  "datePublished": "2026-12-15",
+  "mainEntityOfPage": "https://kungeai.com/articles/local-whisper-concat.html"
+}
+</script>
+<style>
+  :root{
+    --ink-900:#12110E; --ink:#1A1915; --paper:#FAF7F0; --paper-2:#F3EEE2;
+    --gold:#C79A3B; --gold-soft:#E7CF9B; --muted:#6E6A5E;
+    --line:#E3DCCB; --line-dark:#2C2A24;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    line-height:1.9;-webkit-font-smoothing:antialiased}
+  .serif{font-family:"Songti SC","STSong","Noto Serif SC",serif}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+  #bar{position:fixed;top:0;left:0;height:2.5px;background:var(--gold);width:0;z-index:60}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(18,17,14,.92);backdrop-filter:blur(8px)}
+  .nav{max-width:1120px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:11px;color:var(--paper);font-weight:700;font-size:15px}
+  .brand img.av{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold)}
+  .brand small{display:block;font-weight:400;font-size:10.5px;color:#A79F8A;letter-spacing:.22em}
+  .nav .back{font-size:13.5px;color:#CFC9B8}
+  .nav .back:hover{color:var(--gold-soft)}
+
+  article{padding:64px 0 72px}
+  .kicker{font-size:12.5px;letter-spacing:.32em;color:var(--gold);font-weight:700}
+  .kicker::before{content:"";display:inline-block;width:42px;height:1px;background:var(--gold);vertical-align:middle;margin-right:14px}
+  h1{font-size:33px;line-height:1.5;font-weight:900;margin-top:20px}
+  .meta{margin-top:18px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:14px}
+  .meta::after{content:"";flex:1;height:1px;background:var(--line)}
+  .body{margin-top:36px;font-size:17px;color:#2A2822}
+  .body p{margin:0 0 20px}
+  .body h3{font-size:20px;margin:40px 0 14px;color:var(--ink);padding-left:14px;border-left:3px solid var(--gold);line-height:1.5}
+  .body ol,.body ul{margin:0 0 20px 22px}
+  .body li{margin-bottom:8px}
+  .body li::marker{color:var(--gold);font-weight:700}
+  .body figure{margin:28px 0}
+  .body figure img{max-width:100%;height:auto;display:block;margin:0 auto;border:1px solid var(--line);border-radius:10px}
+  .body figcaption{margin-top:10px;text-align:center;font-size:13.5px;color:var(--muted)}
+  .body p a{color:var(--gold);font-weight:700}
+  .note{margin-top:44px;padding:20px 22px;background:#fff;border:1px solid var(--line);border-top:2.5px solid var(--gold);border-radius:10px;font-size:15px;color:var(--muted)}
+  .note a{color:var(--gold);font-weight:700}
+  .tohome{display:inline-block;margin-top:34px;font-size:14.5px;font-weight:700;color:var(--ink)}
+  .tohome:hover{color:var(--gold)}
+
+  footer{background:var(--ink-900);color:#A79F8A;padding:36px 0 42px;font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer b{color:var(--paper)}
+  @media (max-width:640px){ h1{font-size:27px} article{padding:44px 0 56px} }
+
+  .body h2{font-size:24px;margin:48px 0 16px;color:var(--ink);padding-bottom:10px;border-bottom:2.5px solid var(--gold);line-height:1.5}
+  .body pre{background:#171512;color:#F5EFE2;padding:18px 20px;border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.7;white-space:pre-wrap;word-break:break-all;margin:0 0 20px;overflow-x:auto}
+  .body code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:var(--paper-2);padding:1px 6px;border-radius:5px}
+  .body pre code{background:none;padding:0}
+  .body .pit{background:#FDF3E3;border-left:4px solid var(--gold);padding:16px 20px;margin:0 0 20px;border-radius:0 10px 10px 0;font-size:15.5px}
+  .body .ok{background:#EEF6EE;border-left:4px solid #4A8A4A;padding:16px 20px;margin:0 0 20px;border-radius:0 10px 10px 0;font-size:15.5px}
+  .body table{border-collapse:collapse;width:100%;margin:0 0 20px;font-size:15px}
+  .body td,.body th{border:1px solid var(--line);padding:10px 14px;text-align:left}
+  .body th{background:var(--paper-2)}
+  .body .foot{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="/">
+      <img class="av" src="https://github.com/gxiekun.png" alt="昆哥头像">
+      <span>爱折腾的昆哥<small>KUNGEAI.COM</small></span>
+    </a>
+    <a class="back" href="/">← 回到首页</a>
+  </div>
+</header>
+<main class="wrap">
+<article>
+  <div class="kicker">文章 · AI 实测</div>
+  <h1 class="serif">录音不出本机：本地 Faster-Whisper + Concat 自动剪辑安装实录</h1>
+  <div class="meta"><span>2026-12-15</span><span>·</span><span>Windows + RTX 3060 12GB 实装</span></div>
+<div class="body">
+<p>这份教程按 2026 年 12 月 15 日当天的真实安装过程写：装了什么、踩了什么坑、怎么解的，一步不美化。照着做，普通人一台带 NVIDIA 显卡的 Windows 电脑就能复现。</p>
+<h3>最终成果</h3><ul>
+<li><b>Faster-Whisper 本地转写</b>：录音拖进去出带时间戳的文字并存 txt，录音不出电脑、免费。</li>
+<li><b>Concat 开源剪辑</b>：本地免费剪辑，自动字幕、人声分离，无水印。</li>
+<li><b>Codex 接 Concat MCP</b>：对 AI 说一句话，它自己建工程、切片、导出。</li></ul>
+<h3>目录</h3><ul><li>第一章 Faster-Whisper：环境、模型、脚本、出字</li>
+<li>第二章 Concat：为什么选它、下载安装</li><li>第三章 Codex 命令行 + 接 MCP 自动剪</li>
+<li>附录：版本锁定清单与排错速查</li></ul>
+<div class="pit"><b>先说清最大的教训：版本必须锁死。</b>当天最大的坑是依赖版本没锁，工具装上却跑不起来，现场一个一个修。教程里所有版本都写死了，照抄不要改。</div>
+<p class="foot">截图均为当天实拍，已裁掉无关私人信息。</p></div><h2>第一章 Faster-Whisper 本地录音转文字</h2>
+<h3>1.1 建工作目录和虚拟环境</h3>
+<p>在 D 盘建 <b>D:\ai-studio</b>，所有东西都放这里。打开 PowerShell：</p>
+<pre>cd D:\ai-studio
+python -m venv venv
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+venv\Scripts\activate</pre>
+<p>提示符前面出现 <b>(venv)</b> 就是进了虚拟环境。第三条是解 PowerShell 禁止运行脚本的限制，只需做一次。</p>
+<h3>1.2 装工具和显卡库（版本锁死）</h3>
+<pre>python -m pip install -U pip
+pip install faster-whisper==1.2.1 &quot;av==18.1.1&quot;
+pip install nvidia-cublas-cu12 nvidia-cuda-nvrtc-cu12 nvidia-cudnn-cu12==9.29.0.40</pre>
+<ul><li>faster-whisper 1.2.1：转写工具本体。</li>
+<li><b>av 必须锁 18.1.1</b>：最新 PyAV 19 删了工具要用的参数，装最新版必崩（见 1.5）。</li>
+<li>三个 nvidia 库是显卡加速用的，cuDNN 锁 9.29，跟 ctranslate2 4.9.3 配套。</li></ul>
+<div class="pit"><b>坑：</b>pip 升级要写 <b>python -m pip</b>，直接 pip install -U pip 会报不能改自己；-U 必须大写。</div></div><h2>1.3 模型：直链下载，不要让程序自动下</h2>
+<p>large-v3 模型约 3GB。让程序自动下载会卡死且没进度条，当天卡了两次。正确做法：浏览器直链下载，5 个文件放同一文件夹。</p>
+<pre>https://hf-mirror.com/Systran/faster-whisper-large-v3/resolve/main/model.bin</pre>
+<p>同目录下还要另外 4 个小文件（把链接末尾文件名换掉分别下载）：</p>
+<table><tr><th>文件</th><th>作用</th></tr>
+<tr><td>model.bin（约 2.87GB）</td><td>模型本体</td></tr>
+<tr><td>config.json</td><td>模型参数</td></tr>
+<tr><td>tokenizer.json</td><td>编码转文字</td></tr>
+<tr><td>vocabulary.json</td><td>词表（注意是 .json 不是 .txt）</td></tr>
+<tr><td>preprocessor_config.json</td><td>预处理配置，最容易漏</td></tr></table>
+<p>5 个文件全部放进 <b>D:\ai-studio</b> 同一层，不要套子文件夹。下载完右键 model.bin 看属性，大小应为 3,087,284,237 字节，对不上就是没下完。</p>
+<figure><img src="img/local-whisper-concat/small.jpg" loading="lazy" alt="图 1：当天现场——小文件还在子文件夹里，必须拿出来和 model.bin 并排"><figcaption>图 1：当天现场——小文件还在子文件夹里，必须拿出来和 model.bin 并排</figcaption></figure></div><h2>1.4 写脚本：指本地路径，不写模型名</h2>
+<p>在 D:\ai-studio 里用记事本建 transcribe.py，完整内容：</p>
+<pre>from faster_whisper import WhisperModel
+import sys, os
+model = WhisperModel(r&quot;D:\ai-studio&quot;, device=&quot;cuda&quot;, compute_type=&quot;float16&quot;)
+segments, info = model.transcribe(sys.argv[1], language=&quot;zh&quot;, vad_filter=True)
+out = os.path.splitext(sys.argv[1])[0] + &quot;.txt&quot;
+with open(out, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+    for s in segments:
+        line = f&quot;[{s.start:7.2f} -&gt; {s.end:7.2f}] {s.text}&quot;
+        print(line)
+        f.write(line + &quot;\n&quot;)
+print(&quot;已保存:&quot;, out)</pre>
+<div class="pit"><b>坑：</b>脚本里写模型名字 "large-v3"，程序就去网上下载，又卡死。写本地文件夹路径 r"D:\ai-studio"，它直接读下好的文件，不联网。</div>
+<h3>1.5 运行</h3>
+<pre>cd D:\ai-studio
+venv\Scripts\activate
+$env:PATH = &quot;D:\ai-studio\venv\Lib\site-packages\nvidia\cudnn\bin;D:\ai-studio\venv\Lib\site-packages\nvidia\cublas\bin;&quot; + $env:PATH
+python transcribe.py test.mp3</pre>
+<p>第三条是给显卡库指路，不加会找不到 DLL。四条命令嫌多，见 1.7 一键版。</p></div><h2>1.6 报错 metadata_errors：版本坑</h2>
+<figure><img src="img/local-whisper-concat/meta.jpg" loading="lazy" alt="图 2：模型加载成功，读录音时报 TypeError: metadata_errors"><figcaption>图 2：模型加载成功，读录音时报 TypeError: metadata_errors</figcaption></figure>
+<p>这个错不是脚本问题：faster-whisper 1.2.1 读音频时传了一个参数，PyAV 19 把这个参数删了，默认安装正好装出这个必崩组合。</p>
+<div class="ok"><b>解法：</b><b>pip install "av==18.1.1"</b> 降一版，再跑就通。教程 1.2 已把版本锁死，照做不会碰到。</div>
+<h3>1.7 出字成功 + 一键版</h3>
+<figure><img src="img/local-whisper-concat/success.jpg" loading="lazy" alt="图 3：出字成功——带时间戳的中文转写，升级后同时存 txt"><figcaption>图 3：出字成功——带时间戳的中文转写，升级后同时存 txt</figcaption></figure>
+<p>日常使用不用敲命令：一键包解压到 D:\ai-studio，录音拖到 <b>2-DRAG-AUDIO-HERE.bat</b> 上就出字存 txt；requirements-lock.txt 把五个版本全锁死，换电脑照装。</p></div><h2>第二章 Concat 开源剪辑</h2>
+<h3>2.1 为什么选 Concat，不选星更多的 OpenCut</h3>
+<ul><li>OpenCut 约 <b>10 万星</b>，名气最大，但正在推倒重写：能用的只有网页经典版，桌面版和接 AI 的 MCP 都在计划里、没落地。</li>
+<li>Concat <b>2.7 万星</b>，桌面版已发布、MCP 已内置、自动字幕本地跑，今天装上就能干活。</li></ul>
+<p><b>选工具不看星数，看今天能不能干活。</b>它替代的是剪映的基础剪辑和收费墙（字幕、人声分离、抠像本地免费、无水印），替代不了模板生态、花字贴纸和热门曲库；剪口播、教程录屏够用。</p>
+<h3>2.2 下载安装</h3>
+<pre>官网：https://concatapp.com
+GitHub：https://github.com/jub0t/Concat/releases
+Windows 下 windows-x86_64-setup.exe</pre>
+<ul><li>只从这两个地方下，收费或带广告的都不是官方的。</li>
+<li><b>没签名</b>：SmartScreen 拦就点「更多信息 → 仍要运行」；若开了 Smart App Control 会直接拒绝，别自己关系统防护。</li>
+<li><b>beta 版</b>：官方自己说还粗糙，导出前先存一份工程副本。</li>
+<li><b>字幕模型另下</b>：装完进 Settings 下载字幕模型，下一次之后离线，别录到一半才发现没有。</li></ul>
+<figure><img src="img/local-whisper-concat/concat.jpg" loading="lazy" alt="图 4：Concat 已装好（蓝色图标）。当天实际装在 D:\Program Files\Concat\concat.exe"><figcaption>图 4：Concat 已装好（蓝色图标）。当天实际装在 D:\Program Files\Concat\concat.exe</figcaption></figure></div><h2>第三章 Codex 命令行 + 接 Concat MCP</h2>
+<h3>3.1 装 Codex 命令行</h3>
+<figure><img src="img/local-whisper-concat/nocodex.jpg" loading="lazy" alt="图 5：直接敲 codex 报找不到——桌面版不等于命令行版，要另外装"><figcaption>图 5：直接敲 codex 报找不到——桌面版不等于命令行版，要另外装</figcaption></figure>
+<pre>node --version
+npm install -g @openai/codex</pre>
+<div class="pit"><b>坑一：拼写。</b>当天拼成 @openai/cocex，报 404 Not found。正确是 <b>codex</b>，且必须带 @openai/ 前缀。</div>
+<figure><img src="img/local-whisper-concat/cocex.jpg" loading="lazy" alt="图 6：cocex 拼错报 404；node 版本 v24.13.1 正常"><figcaption>图 6：cocex 拼错报 404；node 版本 v24.13.1 正常</figcaption></figure>
+<p><b>坑二：</b>装完必须关掉 PowerShell 重开，不然找不到 codex 命令。看到 added 2 packages 就是装好。</p>
+</div><h2>3.1（续）装好确认</h2><figure><img src="img/local-whisper-concat/added.jpg" loading="lazy" alt="图 7：added 2 packages in 18s，安装成功"><figcaption>图 7：added 2 packages in 18s，安装成功</figcaption></figure><p>装完关掉 PowerShell 重开，下一步验证版本并接 MCP。</p></div><h2>3.2 验证并接 MCP</h2>
+<pre>codex --version
+Test-Path &quot;D:\Program Files\Concat\concat.exe&quot;</pre>
+<figure><img src="img/local-whisper-concat/version.jpg" loading="lazy" alt="图 8：codex-cli 0.177.4，命令行通了"><figcaption>图 8：codex-cli 0.177.4，命令行通了</figcaption></figure>
+<p>Test-Path 出 True 才能接；出 False 就右键 Concat 图标 → 打开文件所在位置，确认真实路径（当天官方文档写的 C 盘路径不对，实际在 D 盘）。接 MCP 一条命令，授权两个文件夹：录屏目录 + 工程目录，分号隔开带引号：</p>
+<pre>codex mcp add concat --env &quot;CONCAT_MCP_ROOTS=D:\OBS Videos;D:\ai-studio&quot; -- &quot;D:\Program Files\Concat\concat.exe&quot; --mcp</pre>
+<figure><img src="img/local-whisper-concat/mcp.jpg" loading="lazy" alt="图 9：Added global MCP server 'concat'，接通"><figcaption>图 9：Added global MCP server 'concat'，接通</figcaption></figure>
+<div class="pit"><b>限制先说清：</b>AI 另建工程自己剪，不能改你窗口里正打开的那个；剪完你打开验收。Concat 窗口开着时，Settings → Automation → Scripts and apps 打开。</div></div><h2>3.3 让 AI 剪：话术与最后一个坑</h2>
+<p>敲 codex 进去（首次登录），直接说人话。录屏没录声音，就按画面切：</p>
+<div class="ok">用 concat 新建工程，导入 D:\OBS Videos 里最新那个录屏，剪掉开头和结尾出现 OBS 窗口的画面，从 OBS 消失、只剩操作画面开始，到 OBS 再次出现之前结束，导出到 D:\ai-studio\成片.mp4</div>
+<p>如果录了声音，换成按声音切：「从我开始说话前 0.5 秒切入，到最后一句后 0.5 秒结束，中间停顿超过 1 秒剪掉，加字幕。」</p>
+<figure><img src="img/local-whisper-concat/quota.jpg" loading="lazy" alt="图 10：403 Insufficient user quota——中转额度为 $0（请求编号已打码）"><figcaption>图 10：403 Insufficient user quota——中转额度为 $0（请求编号已打码）</figcaption></figure>
+<div class="pit"><b>最后一个坑不是工具问题：</b>当天 Codex 走 yyapis 中转，额度 $0.000000 被拒。去中转站充值，或 /logout 换官方账号登录，MCP 不用重接。</div>
+<h3>附录：版本锁定清单</h3>
+<table><tr><th>组件</th><th>锁定版本</th></tr>
+<tr><td>faster-whisper</td><td>1.2.1</td></tr><tr><td>av (PyAV)</td><td>18.1.1（19 必崩）</td></tr>
+<tr><td>nvidia-cudnn-cu12</td><td>9.29.0.40</td></tr><tr><td>large-v3 模型</td><td>5 文件本地直链</td></tr>
+<tr><td>Concat</td><td>v0.2.14 beta</td></tr><tr><td>codex-cli</td><td>0.177.4</td></tr></table>
+<p class="foot">教程完。成果先行，版本锁死，大文件给直链——这三条是这一天换来的。</p>
+  </div>
+<div class="note">这篇是 2026 年 12 月 15 日当天实装的完整记录：命令和版本号照抄就能复现，版本别改——当天最大的坑就是版本没锁。截图均为当天实拍。</div>
+  <a class="tohome" href="/">← 回到首页，看更多实测</a>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <span><b>© 2026 爱折腾的昆哥</b> · kungeai.com</span>
+    <span>只发自己真跑过的东西。</span>
+  </div>
+</footer>
+<script>
+  var bar=document.getElementById('bar');
+  addEventListener('scroll',function(){
+    var h=document.documentElement;
+    var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width=(p*100)+'%';
+  },{passive:true});
+</script>
+</body>
+</html>
