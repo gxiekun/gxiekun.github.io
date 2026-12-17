@@ -1,352 +1,1163 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>爱折腾的昆哥 · kungeai.com</title>
-<meta name="description" content="爱折腾的昆哥：AI 使用技巧、本地部署实测、亲手做的 Skill 与工具。凡所发布，皆经亲手实测。">
-<style>
-  :root{
-    --ink-900:#12110E; --ink:#1A1915; --paper:#FAF7F0; --paper-2:#F3EEE2;
-    --gold:#C79A3B; --gold-soft:#E7CF9B; --muted:#6E6A5E;
-    --line:#E3DCCB; --line-dark:#2C2A24;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>爱折腾的昆哥 · kungeai.com — AI 实测 · 开发 · 落地</title>
+  <meta name="description" content="爱折腾的昆哥：AI 使用技巧、本地部署实测、亲手做的 Skill 与工具。凡所发布，皆经亲手实测。">
+  <style>
+    :root {
+      --ink-900: #12110E;
+      --ink: #1A1915;
+      --paper: #FAF7F0;
+      --paper-2: #F3EEE2;
+      --gold: #C79A3B;
+      --gold-soft: #E7CF9B;
+      --gold-deep: #7B5900;
+      --muted: #6E6A5E;
+      --line: #E3DCCB;
+      --line-dark: #2C2A24;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      --font-serif: "Songti SC", "STSong", "Noto Serif SC", serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--gold);
+      color: var(--ink-900);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .serif {
+      font-family: var(--font-serif);
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* 1. 顶部粘性导航 */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      background: rgba(18, 17, 14, 0.92);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .nav-bar {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--paper);
+      flex-shrink: 0;
+    }
+
+    .brand-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(250, 247, 240, 0.8);
+    }
+
+    .nav-links a {
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      color: var(--gold-soft);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.4;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--ink-900);
+    }
+
+    /* 2. Hero 区 */
+    .hero {
+      background: var(--ink-900);
+      color: var(--paper);
+      padding-top: 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: 48px;
+      align-items: center;
+      padding-bottom: 56px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      margin-bottom: 20px;
+    }
+
+    .hero-kicker::before {
+      content: "";
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+      color: var(--paper);
+      margin-bottom: 24px;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--gold-soft);
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      line-height: 1.85;
+      color: rgba(250, 247, 240, 0.82);
+      max-width: 38em;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--ink-900);
+      border: 1px solid var(--gold);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold-soft);
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--paper);
+      border: 1px solid var(--line-dark);
+    }
+
+    .btn-outline-dark:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-ink {
+      background: var(--ink-900);
+      color: var(--paper);
+      border: 1px solid var(--ink-900);
+      padding: 12px 28px;
+    }
+
+    .btn-ink:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--ink-900);
+    }
+
+    /* Hero 右侧实测流程卡片 */
+    .workflow-card {
+      background: var(--ink);
+      border: 1px solid var(--line-dark);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .workflow-bar {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--line-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .workflow-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .workflow-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--line-dark);
+      display: block;
+    }
+
+    .workflow-dots span:first-child {
+      background: var(--gold);
+    }
+
+    .workflow-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gold-soft);
+      letter-spacing: 0.14em;
+    }
+
+    .workflow-steps {
+      padding: 32px 22px;
+      border-bottom: 1px solid var(--line-dark);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .flow-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      border: 1px solid rgba(199, 154, 59, 0.6);
+      background: var(--ink-900);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flow-node.is-final .flow-icon {
+      border-color: var(--gold);
+      background: rgba(199, 154, 59, 0.12);
+      color: var(--gold-soft);
+    }
+
+    .flow-node span {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--paper);
+    }
+
+    .flow-node.is-final span {
+      color: var(--gold-soft);
+    }
+
+    .flow-line {
+      flex: 1;
+      min-width: 12px;
+      height: 0;
+      border-top: 1px dashed rgba(199, 154, 59, 0.45);
+      margin-top: 26px;
+    }
+
+    .workflow-status {
+      padding: 24px 22px;
+      background: rgba(18, 17, 14, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .workflow-status p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: rgba(250, 247, 240, 0.92);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .workflow-status .check {
+      color: var(--gold);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Hero 底部三栏数据 */
+    .hero-facts {
+      border-top: 1px solid var(--line-dark);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .fact-item {
+      padding: 28px 24px 28px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .fact-item + .fact-item {
+      border-left: 1px solid var(--line-dark);
+      padding-left: 28px;
+    }
+
+    .fact-value {
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--paper);
+    }
+
+    .fact-value.is-gold {
+      color: var(--gold-soft);
+    }
+
+    .fact-caption {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(250, 247, 240, 0.62);
+    }
+
+    /* 3. 金色跑马灯 */
+    .marquee {
+      width: 100%;
+      background: var(--gold);
+      color: var(--ink-900);
+      padding: 10px 0;
+      overflow: hidden;
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      white-space: nowrap;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    .marquee-track span {
+      margin: 0 24px;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* 通用区块 */
+    .section {
+      padding: 76px 0;
+      background: var(--paper);
+    }
+
+    .section.is-alt {
+      background: var(--paper-2);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sec-head {
+      margin-bottom: 40px;
+    }
+
+    .sec-no {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .sec-no::after {
+      content: "";
+      display: inline-block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .sec-title {
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .sec-sub {
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    /* 01 文章卡片 */
+    .article-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .article-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 28px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .article-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(199, 154, 59, 0.75);
+    }
+
+    .article-main {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(199, 154, 59, 0.6);
+      background: var(--paper);
+      color: var(--gold-deep);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .article-title {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+      transition: color 0.2s ease;
+    }
+
+    .article-card:hover .article-title {
+      color: var(--gold-deep);
+    }
+
+    .article-summary {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .arrow {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--gold);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .article-card:hover .arrow,
+    .project-row:hover .arrow,
+    .platform-card:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    /* 02 能做什么 2x2 卡片 */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .cap-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--gold);
+      border-radius: 8px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cap-num {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--gold);
+    }
+
+    .cap-card h3 {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .cap-card p {
+      font-size: 16px;
+      color: rgba(26, 25, 21, 0.85);
+      line-height: 1.8;
+    }
+
+    /* 03 在做的事 */
+    .project-list {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .project-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 24px 12px;
+      margin: 0 -12px;
+      border-radius: 6px;
+      transition: background-color 0.2s ease;
+    }
+
+    .project-row + .project-row {
+      border-top: 1px solid var(--line);
+    }
+
+    .project-row:hover {
+      background: rgba(243, 238, 226, 0.6);
+    }
+
+    .project-row h3 {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+      margin-bottom: 4px;
+      transition: color 0.2s ease;
+    }
+
+    .project-row:hover h3 {
+      color: var(--gold-deep);
+    }
+
+    .project-row p {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* 04 平台 2x2 */
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .platform-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .platform-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .platform-name {
+      display: block;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+      margin-bottom: 4px;
+      transition: color 0.2s ease;
+    }
+
+    .platform-card:hover .platform-name {
+      color: var(--gold-deep);
+    }
+
+    .platform-handle {
+      display: block;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* 05 联系 */
+    .contact-head {
+      margin-bottom: 22px;
+    }
+
+    .contact-text {
+      font-size: 18px;
+      line-height: 1.8;
+      color: rgba(26, 25, 21, 0.86);
+      max-width: 44em;
+      margin-bottom: 28px;
+    }
+
+    /* 页脚 */
+    .site-footer {
+      background: var(--ink-900);
+      color: rgba(250, 247, 240, 0.7);
+      border-top: 1px solid var(--line-dark);
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .footer-motto {
+      color: var(--gold-soft);
+      font-weight: 500;
+    }
+
+    /* 响应式（含 375px 移动端优先可读） */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding-bottom: 44px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-facts {
+        grid-template-columns: 1fr;
+      }
+
+      .fact-item {
+        padding: 20px 0;
+      }
+
+      .fact-item + .fact-item {
+        border-left: none;
+        border-top: 1px solid var(--line-dark);
+        padding-left: 0;
+      }
+
+      .cap-grid,
+      .platform-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 0 20px;
+      }
+
+      .brand-title {
+        font-size: 18px;
+      }
+
+      .nav-cta {
+        padding: 6px 14px;
+        font-size: 13px;
+      }
+
+      .hero {
+        padding-top: 40px;
+      }
+
+      .hero-title {
+        font-size: 32px;
+      }
+
+      .hero-desc {
+        font-size: 15.5px;
+      }
+
+      .workflow-steps {
+        padding: 24px 14px;
+        gap: 4px;
+      }
+
+      .flow-icon {
+        width: 44px;
+        height: 44px;
+      }
+
+      .flow-line {
+        margin-top: 22px;
+      }
+
+      .flow-node span {
+        font-size: 14px;
+      }
+
+      .workflow-status {
+        padding: 20px 16px;
+      }
+
+      .workflow-status p {
+        font-size: 15px;
+      }
+
+      .section {
+        padding: 56px 0;
+      }
+
+      .sec-title {
+        font-size: 24px;
+      }
+
+      .article-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px 20px;
+        gap: 14px;
+      }
+
+      .article-card .arrow {
+        align-self: flex-end;
+      }
+
+      .article-title,
+      .cap-card h3,
+      .project-row h3,
+      .platform-name {
+        font-size: 19px;
+      }
+
+      .cap-card {
+        padding: 22px 20px;
+      }
+
+      .project-row {
+        padding: 20px 6px;
+        margin: 0 -6px;
+      }
+
+      .contact-text {
+        font-size: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .marquee-track {
+        animation: none;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "爱折腾的昆哥",
+    "alternateName": "昆哥",
+    "url": "https://kungeai.com/",
+    "image": "https://kungeai.com/avatar.jpg",
+    "description": "用 AI 做内容、做创作者：AI 使用技巧、本地部署实测、亲手做的 Skill 与工具。凡所发布，皆经亲手实测。",
+    "knowsAbout": ["AI 工具实测", "本地化部署", "n8n 自动化", "AI 使用技巧"],
+    "sameAs": [
+      "https://github.com/gxiekun",
+      "https://www.facebook.com/gxiekun",
+      "https://www.instagram.com/xiekungeng",
+      "https://x.com/gxiekun"
+    ]
   }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{background:var(--paper);color:var(--ink);
-    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
-    line-height:1.8;-webkit-font-smoothing:antialiased}
-  .serif{font-family:"Songti SC","STSong","Noto Serif SC",serif}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
-  .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease-out,transform .6s ease-out}
-  .rv.on{opacity:1;transform:none}
-
-  /* 导航 */
-  header.site{position:sticky;top:0;z-index:50;background:rgba(18,17,14,.92);backdrop-filter:blur(8px)}
-  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
-  .brand{display:flex;align-items:center;gap:12px;color:var(--paper);font-weight:700;font-size:16px}
-  .brand img.av{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold)}
-  .brand small{display:block;font-weight:400;font-size:11px;color:#A79F8A;letter-spacing:.22em}
-  .nav-links{display:flex;gap:28px;font-size:14px;color:#CFC9B8}
-  .nav-links a:hover{color:var(--gold-soft)}
-  .nav-cta{border:1px solid var(--gold);color:var(--gold-soft);border-radius:999px;padding:7px 18px;font-size:13.5px;font-weight:700}
-  .nav-cta:hover{background:var(--gold);color:var(--ink-900)}
-
-  /* Hero */
-  .hero{background:var(--ink-900);color:var(--paper);overflow:hidden}
-  .hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding:84px 0 72px}
-  .kicker{font-size:12.5px;letter-spacing:.35em;color:var(--gold-soft);font-weight:700;margin-bottom:26px}
-  .kicker::before{content:"";display:inline-block;width:42px;height:1px;background:var(--gold);vertical-align:middle;margin-right:14px}
-  .hero h1{font-size:56px;line-height:1.22;font-weight:900;letter-spacing:.01em}
-  .hero h1 em{font-style:normal;color:var(--gold-soft)}
-  .hero .sub{font-size:17.5px;color:#CFC9B8;margin-top:28px;line-height:1.9;max-width:34em}
-  .cta{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:13px 28px;border-radius:999px;font-size:15px;font-weight:700;transition:transform .15s,opacity .15s}
-  .btn:hover{transform:translateY(-2px);opacity:.92}
-  .btn.gold{background:var(--gold);color:var(--ink-900)}
-  .btn.line{border:1.5px solid #55503F;color:var(--paper)}
-  /* Hero 科技动画面板 */
-  .term{background:#0C0B09;border:1px solid var(--line-dark);border-radius:12px;overflow:hidden;
-    box-shadow:0 30px 60px rgba(0,0,0,.45)}
-  .term-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line-dark)}
-  .term-bar i{width:10px;height:10px;border-radius:50%;background:#3A372E}
-  .term-bar i:first-child{background:var(--gold)}
-  .term-bar span{margin-left:10px;font-size:12px;color:#A79F8A;letter-spacing:.14em}
-  .term-body{padding:22px 22px 26px}
-  .flow{display:flex;align-items:flex-start;justify-content:space-between;margin:6px 0 4px}
-  .node{text-align:center;width:64px}
-  .node .dot{width:46px;height:46px;margin:0 auto;border:1.5px solid var(--gold);border-radius:12px;
-    display:flex;align-items:center;justify-content:center;color:var(--gold-soft);
-    animation:pulse 2.8s ease-in-out infinite}
-  .node:nth-child(3) .dot{animation-delay:.7s}.node:nth-child(5) .dot{animation-delay:1.4s}.node:nth-child(7) .dot{animation-delay:2.1s}
-  .node label{display:block;margin-top:9px;font-size:12px;color:#CFC9B8;letter-spacing:.08em}
-  .link{flex:1;height:1.5px;margin-top:23px;background:repeating-linear-gradient(90deg,var(--gold) 0 6px,transparent 6px 12px);
-    background-size:24px 100%;animation:dash 1.2s linear infinite;opacity:.65}
-  @keyframes dash{to{background-position:24px 0}}
-  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(199,154,59,.0)}50%{box-shadow:0 0 0 7px rgba(199,154,59,.14)}}
-  .cmd{margin-top:22px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:13.5px;color:#CFC9B8;min-height:66px;line-height:1.7}
-  .cmd .p{color:var(--gold)}
-  .cmd .ok{color:#9DC08B}
-  .cmd .cur{display:inline-block;width:8px;height:15px;background:var(--gold-soft);vertical-align:-2px;animation:blink 1s steps(1) infinite}
-  @keyframes blink{50%{opacity:0}}
-  .facts{border-top:1px solid var(--line-dark);display:grid;grid-template-columns:repeat(3,1fr);}
-  .facts div{padding:22px 8px 26px;text-align:left}
-  .facts div+div{border-left:1px solid var(--line-dark);padding-left:28px}
-  .facts b{display:block;font-size:24px;color:var(--paper)}
-  .facts span{font-size:13px;color:#A79F8A}
-
-  /* 跑马灯 */
-  .marquee{background:var(--gold);color:var(--ink-900);overflow:hidden;padding:11px 0}
-  .marquee .track{display:flex;gap:0;white-space:nowrap;width:max-content;animation:mq 26s linear infinite;font-weight:800;font-size:14.5px;letter-spacing:.14em}
-  .marquee span{padding:0 26px}
-  @keyframes mq{to{transform:translateX(-50%)}}
-
-  /* 区块 */
-  section{padding:88px 0}
-  section.alt{background:var(--paper-2)}
-  .sec-head{margin-bottom:44px}
-  .sec-head .no{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.25em}
-  .sec-head .no::after{content:"";display:inline-block;width:48px;height:1.5px;background:var(--gold);vertical-align:middle;margin-left:14px}
-  .sec-head h2{font-size:30px;font-weight:900;margin-top:10px}
-  .sec-head p{color:var(--muted);font-size:14.5px;margin-top:4px}
-
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .card{background:#fff;border:1px solid var(--line);border-top:2.5px solid var(--gold);border-radius:10px;
-    padding:30px 30px 26px;transition:transform .2s,box-shadow .2s}
-  .card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(26,25,21,.10)}
-  .card .idx{font-style:italic;color:var(--gold);font-size:15px}
-  .card h3{font-size:19px;font-weight:800;margin:6px 0 10px}
-  .card p{font-size:14.5px;color:#45423A}
-
-  .rows{display:flex;flex-direction:column}
-  .rows a.row{display:flex;justify-content:space-between;align-items:center;gap:20px;
-    padding:26px 6px;border-bottom:1px solid var(--line)}
-  .rows a.row:first-child{border-top:1px solid var(--line)}
-  .rows .t{font-size:19px;font-weight:800;transition:color .15s}
-  .rows .d{display:block;font-size:14px;color:var(--muted);margin-top:3px;max-width:46em}
-  .rows .arrow{font-size:22px;color:var(--muted);flex:none;transition:transform .18s,color .18s}
-  .rows a.row:hover .t{color:var(--gold)}
-  .rows a.row:hover .arrow{transform:translateX(6px);color:var(--gold)}
-  .date{display:inline-block;font-size:12px;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:1px 10px;margin-left:12px;vertical-align:2px;letter-spacing:.06em}
-
-  .platforms{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .plat{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);
-    border-radius:10px;padding:24px 26px;transition:border-color .15s,transform .2s}
-  .plat:hover{border-color:var(--gold);transform:translateY(-3px)}
-  .plat .name{font-size:17px;font-weight:800}
-  .plat .handle{font-size:13.5px;color:var(--muted);margin-top:2px}
-  .plat .arrow{font-size:20px;color:var(--muted)}
-
-  .contact p{font-size:16.5px;color:#45423A;max-width:40em}
-  .btn.ink{background:var(--ink);color:var(--paper)}
-
-  footer{background:var(--ink-900);color:#A79F8A;padding:40px 0 48px;font-size:13.5px}
-  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  footer b{color:var(--paper)}
-
-  @media (max-width:820px){
-    .hero-in{grid-template-columns:1fr;gap:40px;padding:56px 0 48px}
-    .hero h1{font-size:38px}
-    .facts{grid-template-columns:1fr 1fr}
-    .facts div+div{border-left:none;padding-left:8px}
-    .grid,.platforms{grid-template-columns:1fr}
-    .nav-links{display:none}
-    section{padding:60px 0}
-  }
-  @media (prefers-reduced-motion: reduce){
-    .rv{opacity:1;transform:none;transition:none}
-    .marquee .track,.link,.node .dot,.cmd .cur{animation:none}
-  }
-</style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "爱折腾的昆哥",
-  "alternateName": "昆哥",
-  "url": "https://kungeai.com/",
-  "image": "https://github.com/gxiekun.png",
-  "description": "用 AI 做内容、做创作者：AI 使用技巧、本地部署实测、亲手做的 Skill 与工具。凡所发布，皆经亲手实测。",
-  "knowsAbout": ["AI 工具实测", "本地化部署", "n8n 自动化", "AI 使用技巧"],
-  "sameAs": [
-    "https://x.com/gxiekun",
-    "https://github.com/gxiekun",
-    "https://www.facebook.com/gxiekun",
-    "https://www.instagram.com/xiekungeng"
-  ]
-}
-</script>
+  </script>
 </head>
 <body>
 
-<header class="site">
-  <div class="wrap nav">
-    <a class="brand" href="/">
-      <img class="av" src="https://github.com/gxiekun.png" alt="昆哥头像">
-      <span>爱折腾的昆哥<small>KUNGEAI.COM</small></span>
-    </a>
-    <nav class="nav-links">
-      <a href="#do">能做什么</a>
-      <a href="#doing">在做的事</a>
-      <a href="#articles">文章</a>
-      <a href="#platforms">平台</a>
-      <a href="/about.html">关于</a>
-      <a href="#contact">联系</a>
-    </nav>
-    <a class="nav-cta" href="https://x.com/gxiekun" target="_blank" rel="noopener">在 X 上关注</a>
-  </div>
-</header>
+  <!-- 1. 顶部粘性导航 -->
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="#hero">
+        <img class="brand-avatar" src="avatar.jpg" alt="爱折腾的昆哥头像" width="36" height="36">
+        <span class="serif brand-title">爱折腾的昆哥</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#articles">文章</a>
+        <a href="#capabilities">能做什么</a>
+        <a href="#projects">在做的事</a>
+        <a href="#platforms">平台</a>
+        <a href="about.html">关于</a>
+        <a href="#contact">联系</a>
+      </nav>
+      <a class="nav-cta" href="#articles">看实测文章</a>
+    </div>
+  </header>
 
-<div class="hero">
-  <div class="wrap">
-    <div class="hero-in">
-      <div>
-        <div class="kicker">AI 实测 · 开发 · 落地</div>
-        <h1 class="serif">折腾前沿 AI，<br>凡所发，皆<em>亲测</em>。</h1>
-        <p class="sub">我是昆哥。这个站发三类东西：前沿雷达——新模型、新工具一冒头，先筛一遍再说值不值得追；AI 使用技巧——国内能用的工具怎么用、坑在哪，步骤写全；还有我亲手做的成品——Skill、工具和测评站。凡所发布，皆经亲手实测，不搬运二手结论。</p>
-        <div class="cta">
-          <a class="btn gold" href="https://x.com/gxiekun" target="_blank" rel="noopener">在 X 上看我的实测</a>
-          <a class="btn line" href="https://github.com/gxiekun" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
-      <div class="term" aria-hidden="true">
-        <div class="term-bar"><i></i><i></i><i></i><span>KUNGE · WORKFLOW</span></div>
-        <div class="term-body">
-          <div class="flow">
-            <div class="node"><div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><label>抓取</label></div>
-            <div class="link"></div>
-            <div class="node"><div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M7 12h10M10 19h4"/></svg></div><label>筛选</label></div>
-            <div class="link"></div>
-            <div class="node"><div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></div><label>生成</label></div>
-            <div class="link"></div>
-            <div class="node"><div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l4 4L19 6"/></svg></div><label>成品</label></div>
+  <!-- 2. Hero 区 -->
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-kicker">AI 实测 · 开发 · 落地</div>
+          <h1 class="serif hero-title">折腾前沿 AI，<br>凡所发，皆<em>亲测</em>。</h1>
+          <p class="hero-desc">我是昆哥。这个站发三类东西：前沿雷达——新模型、新工具一冒头，先筛一遍再说值不值得追；AI 使用技巧——国内能用的工具怎么用、坑在哪，步骤写全；还有我亲手做的成品——Skill、工具和测评站。凡所发布，皆经亲手实测，不搬运二手结论。</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#articles">看实测文章</a>
+            <a class="btn btn-outline-dark" href="https://github.com/gxiekun" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
-          <div class="cmd" id="cmd"></div>
+        </div>
+
+        <div class="workflow-card" aria-label="实测流程">
+          <div class="workflow-bar">
+            <div class="workflow-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="workflow-label">实测流程</span>
+          </div>
+          <div class="workflow-steps">
+            <div class="flow-node">
+              <div class="flow-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+              </div>
+              <span>抓取</span>
+            </div>
+            <div class="flow-line" aria-hidden="true"></div>
+            <div class="flow-node">
+              <div class="flow-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 4 21 4 14 12.5 14 19 10 21 10 12.5 3 4"/></svg>
+              </div>
+              <span>筛选</span>
+            </div>
+            <div class="flow-line" aria-hidden="true"></div>
+            <div class="flow-node">
+              <div class="flow-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v3M20.5 4.5h-3"/></svg>
+              </div>
+              <span>生成</span>
+            </div>
+            <div class="flow-line" aria-hidden="true"></div>
+            <div class="flow-node is-final">
+              <div class="flow-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.3 2.3 4.7-5.1"/></svg>
+              </div>
+              <span>成品</span>
+            </div>
+          </div>
+          <div class="workflow-status">
+            <p><span class="check" aria-hidden="true">✓</span><span>前沿雷达 · 自动抓取筛选</span></p>
+            <p><span class="check" aria-hidden="true">✓</span><span>Skill 成品 · 本地实测上线</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-facts">
+        <div class="fact-item">
+          <span class="serif fact-value">亲手实测</span>
+          <span class="fact-caption">先装先跑，不搬二手结论</span>
+        </div>
+        <div class="fact-item">
+          <span class="serif fact-value">4 条线</span>
+          <span class="fact-caption">实测 / 部署 / 自动化 / 定制系统</span>
+        </div>
+        <div class="fact-item">
+          <span class="serif fact-value is-gold">凡发必测</span>
+          <span class="fact-caption">未经实测，不予发布</span>
         </div>
       </div>
     </div>
-    <div class="facts">
-      <div><b class="serif">2015</b><span>X 老号注册年份，从零重启中</span></div>
-      <div><b class="serif">4 条线</b><span>实测 / 部署 / 自动化 / 定制系统</span></div>
-      <div><b class="serif">凡发必测</b><span>未经实测，不予发布</span></div>
+  </section>
+
+  <!-- 3. 金色跑马灯 -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>AI 工具实测 · 本地化部署 · n8n 自动化 · 商家定制系统 · Skill 制作 · 凡所发，皆亲测 ·</span>
+      <span>AI 工具实测 · 本地化部署 · n8n 自动化 · 商家定制系统 · Skill 制作 · 凡所发，皆亲测 ·</span>
+      <span>AI 工具实测 · 本地化部署 · n8n 自动化 · 商家定制系统 · Skill 制作 · 凡所发，皆亲测 ·</span>
+      <span>AI 工具实测 · 本地化部署 · n8n 自动化 · 商家定制系统 · Skill 制作 · 凡所发，皆亲测 ·</span>
     </div>
   </div>
-</div>
 
-<div class="marquee" aria-hidden="true">
-  <div class="track">
-    <span>AI 工具实测</span><span>·</span><span>本地化部署</span><span>·</span><span>n8n 自动化</span><span>·</span><span>商家定制系统</span><span>·</span><span>Skill 制作</span><span>·</span><span>凡所发，皆亲测</span><span>·</span>
-    <span>AI 工具实测</span><span>·</span><span>本地化部署</span><span>·</span><span>n8n 自动化</span><span>·</span><span>商家定制系统</span><span>·</span><span>Skill 制作</span><span>·</span><span>凡所发，皆亲测</span><span>·</span>
-  </div>
-</div>
+  <main>
+    <!-- 01 文章 -->
+    <section class="section" id="articles">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-no">01</div>
+          <h2 class="serif sec-title">文章</h2>
+          <p class="sec-sub">长文沉淀在这里，方便搜索和 AI 引用</p>
+        </div>
+        <div class="article-list">
+          <a class="article-card" href="articles/local-whisper-concat.html">
+            <div class="article-main">
+              <span class="date-pill">2026-12-15</span>
+              <h3 class="serif article-title">录音不出本机：本地 Faster-Whisper + Concat 自动剪辑安装实录</h3>
+              <p class="article-summary">录音拖进去本地出带时间戳的文字，不上传、不花钱；再接开源剪辑 Concat 和 Codex MCP，让 AI 自动剪。命令、版本锁定、踩坑解法全记录，照着能复现。</p>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
 
-<main>
-  <section id="do">
-    <div class="wrap rv">
-      <div class="sec-head"><span class="no">01</span><h2 class="serif">能做什么</h2><p>不卖概念，只交能用的东西</p></div>
-      <div class="grid">
-        <div class="card"><span class="idx serif">No.1</span><h3>AI 工具实测</h3>
-          <p>新工具先装、先跑、先出成品：一个 Skill 能干什么、一个开源项目值不值得用，测完给你看结果和步骤，不转发二手结论。</p></div>
-        <div class="card"><span class="idx serif">No.2</span><h3>本地化部署</h3>
-          <p>把开源项目和 AI 能力部署到自己的机器上跑，数据不出门。装不上、跑不通的坑，我先替你踩一遍。</p></div>
-        <div class="card"><span class="idx serif">No.3</span><h3>n8n 自动化</h3>
-          <p>把重复的运营动作连成自动流程：抓取、筛选、汇总、提醒，机器干杂活，人只做最后的判断和点击。</p></div>
-        <div class="card"><span class="idx serif">No.4</span><h3>商家定制系统</h3>
-          <p>给小商家做能落地的业务系统：库存、订单、客户、内容生产，按你真实的生意流程来，不套模板。</p></div>
+          <a class="article-card" href="articles/zhiwei-ledger.html">
+            <div class="article-main">
+              <span class="date-pill">2026-12-08</span>
+              <h3 class="serif article-title">记账软件不好用，我用 Beancount + Fava 给自己拼了一个</h3>
+              <p class="article-summary">市面记账软件要么收费、要么数据在别人手里：自己拼了一个知微账本——复式记账、中文界面、本地加密、三台 Mac 共用一份账本。</p>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="article-card" href="articles/gemini-deep-research-skill.html">
+            <div class="article-main">
+              <span class="date-pill">2026-11-26</span>
+              <h3 class="serif article-title">我用 Gemini 深度调研做了个 Skill，给它一本书，它写一条 3 分半的带货脚本</h3>
+              <p class="article-summary">没写一行代码，API 一分钱没花：三层调研摸透一个赛道，打包成能反复出活的 Skill，当场出稿验货。</p>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="doing" class="alt">
-    <div class="wrap rv">
-      <div class="sec-head"><span class="no">02</span><h2 class="serif">在做的事</h2><p>都在进行中，过程公开记录</p></div>
-      <div class="rows">
-        <a class="row" href="https://x.com/gxiekun" target="_blank" rel="noopener">
-          <span><span class="t">X 创作者重启</span>
-          <span class="d">一个 2015 年的老号从零重启：记录学 AI、做工具、冲创作者变现的全过程。</span></span>
-          <span class="arrow">→</span></a>
-        <a class="row" href="https://gxiekun.github.io/mbti-stage-test/" target="_blank" rel="noopener">
-          <span><span class="t">复刻了一个卖爆的测评站</span>
-          <span class="d">花 1.98 元买下小红书卖了 6.6 万份的 MBTI 报告，拆完自己复刻了一个同款测评站，点开就能玩。</span></span>
-          <span class="arrow">→</span></a>
-        <a class="row" href="https://x.com/gxiekun" target="_blank" rel="noopener">
-          <span><span class="t">茂远读书日记</span>
-          <span class="d">视频号图书带货号：用 AI 全流程生产人物故事视频，讲书里的人，卖书里的智慧。</span></span>
-          <span class="arrow">→</span></a>
+    <!-- 02 能做什么 -->
+    <section class="section is-alt" id="capabilities">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-no">02</div>
+          <h2 class="serif sec-title">能做什么</h2>
+          <p class="sec-sub">不卖概念，只交能用的东西</p>
+        </div>
+        <div class="cap-grid">
+          <div class="cap-card">
+            <span class="serif cap-num">一</span>
+            <h3 class="serif">AI 工具实测</h3>
+            <p>新工具先装、先跑、先出成品：一个 Skill 能干什么、一个开源项目值不值得用，测完给你看结果和步骤，不转发二手结论。</p>
+          </div>
+          <div class="cap-card">
+            <span class="serif cap-num">二</span>
+            <h3 class="serif">本地化部署</h3>
+            <p>把开源项目和 AI 能力部署到自己的机器上跑，数据不出门。装不上、跑不通的坑，我先替你踩一遍。</p>
+          </div>
+          <div class="cap-card">
+            <span class="serif cap-num">三</span>
+            <h3 class="serif">n8n 自动化</h3>
+            <p>把重复的运营动作连成自动流程：抓取、筛选、汇总、提醒，机器干杂活，人只做最后的判断和点击。</p>
+          </div>
+          <div class="cap-card">
+            <span class="serif cap-num">四</span>
+            <h3 class="serif">商家定制系统</h3>
+            <p>给小商家做能落地的业务系统：库存、订单、客户、内容生产，按你真实的生意流程来，不套模板。</p>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="articles">
-    <div class="wrap rv">
-      <div class="sec-head"><span class="no">03</span><h2 class="serif">文章</h2><p>长文沉淀在这里，方便搜索和 AI 引用</p></div>
-      <div class="rows">
-        <a class="row" href="/articles/local-whisper-concat.html">
-          <span><span class="t">录音不出本机：本地 Faster-Whisper + Concat 自动剪辑安装实录</span><span class="date">2026-12-15</span>
-          <span class="d">录音拖进去本地出带时间戳的文字，不上传、不花钱；再接开源剪辑 Concat 和 Codex MCP，让 AI 自动剪。命令、版本锁定、踩坑解法全记录，照着能复现。</span></span>
-          <span class="arrow">→</span></a>
-        <a class="row" href="/articles/zhiwei-ledger.html">
-          <span><span class="t">记账软件不好用，我用 Beancount + Fava 给自己拼了一个</span><span class="date">2026-12-08</span>
-          <span class="d">市面记账软件要么收费、要么数据在别人手里：自己拼了一个知微账本——复式记账、中文界面、本地加密、三台 Mac 共用一份账本。</span></span>
-          <span class="arrow">→</span></a>
-        <a class="row" href="/articles/gemini-deep-research-skill.html">
-          <span><span class="t">我用 Gemini 深度调研做了个 Skill，给它一本书，它写一条 3 分半的带货脚本</span><span class="date">2026-11-26</span>
-          <span class="d">没写一行代码，API 一分钱没花：三层调研摸透一个赛道，打包成能反复出活的 Skill，当场出稿验货。</span></span>
-          <span class="arrow">→</span></a>
+    <!-- 03 在做的事 -->
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-no">03</div>
+          <h2 class="serif sec-title">在做的事</h2>
+          <p class="sec-sub">都在进行中，过程公开记录</p>
+        </div>
+        <div class="project-list">
+          <a class="project-row" href="https://x.com/gxiekun" target="_blank" rel="noopener noreferrer">
+            <div>
+              <h3 class="serif">X 创作者重启</h3>
+              <p>一个 2015 年的老号从零重启：记录学 AI、做工具、冲创作者变现的全过程。</p>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="project-row" href="https://gxiekun.github.io/mbti-stage-test/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <h3 class="serif">复刻了一个卖爆的测评站</h3>
+              <p>花 1.98 元买下小红书卖了 6.6 万份的 MBTI 报告，拆完自己复刻了一个同款测评站，点开就能玩。</p>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="project-row" href="https://x.com/gxiekun" target="_blank" rel="noopener noreferrer">
+            <div>
+              <h3 class="serif">茂远读书日记</h3>
+              <p>视频号图书带货号：用 AI 全流程生产人物故事视频，讲书里的人，卖书里的智慧。</p>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="platforms" class="alt">
-    <div class="wrap rv">
-      <div class="sec-head"><span class="no">04</span><h2 class="serif">平台</h2><p>我出没的地方都在这儿，点开就到</p></div>
-      <div class="platforms">
-        <a class="plat" href="https://x.com/gxiekun" target="_blank" rel="noopener">
-          <span><span class="name">X</span><span class="handle" style="display:block">@gxiekun · 爱折腾的昆哥</span></span><span class="arrow">→</span></a>
-        <a class="plat" href="https://github.com/gxiekun" target="_blank" rel="noopener">
-          <span><span class="name">GitHub</span><span class="handle" style="display:block">@gxiekun · 代码和成品</span></span><span class="arrow">→</span></a>
-        <a class="plat" href="https://www.facebook.com/gxiekun" target="_blank" rel="noopener">
-          <span><span class="name">Facebook</span><span class="handle" style="display:block">@gxiekun · 愛折騰的昆哥</span></span><span class="arrow">→</span></a>
-        <a class="plat" href="https://www.instagram.com/xiekungeng" target="_blank" rel="noopener">
-          <span><span class="name">Instagram</span><span class="handle" style="display:block">@xiekungeng</span></span><span class="arrow">→</span></a>
+    <!-- 04 平台 -->
+    <section class="section is-alt" id="platforms">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-no">04</div>
+          <h2 class="serif sec-title">平台</h2>
+          <p class="sec-sub">我出没的地方都在这儿，点开就到</p>
+        </div>
+        <div class="platform-grid">
+          <a class="platform-card" href="https://github.com/gxiekun" target="_blank" rel="noopener noreferrer">
+            <div>
+              <span class="serif platform-name">GitHub</span>
+              <span class="platform-handle">@gxiekun · 代码和成品</span>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="platform-card" href="https://www.facebook.com/gxiekun" target="_blank" rel="noopener noreferrer">
+            <div>
+              <span class="serif platform-name">Facebook</span>
+              <span class="platform-handle">@gxiekun · 愛折騰的昆哥</span>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="platform-card" href="https://www.instagram.com/xiekungeng" target="_blank" rel="noopener noreferrer">
+            <div>
+              <span class="serif platform-name">Instagram</span>
+              <span class="platform-handle">@xiekungeng</span>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="platform-card" href="https://x.com/gxiekun" target="_blank" rel="noopener noreferrer">
+            <div>
+              <span class="serif platform-name">X</span>
+              <span class="platform-handle">@gxiekun · 爱折腾的昆哥</span>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
+    </section>
+
+    <!-- 05 联系 -->
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="sec-head contact-head">
+          <div class="sec-no">05</div>
+          <h2 class="serif sec-title">联系</h2>
+        </div>
+        <p class="contact-text">商务合作、系统定制、工具部署，先在 X 上私信我，说清你的需求和现状，我看到会回。</p>
+        <a class="btn btn-ink" href="https://x.com/gxiekun" target="_blank" rel="noopener noreferrer">去 X 私信</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 爱折腾的昆哥 · kungeai.com</span>
+      <span class="footer-motto">凡所发布，皆经亲测。</span>
     </div>
-  </section>
+  </footer>
 
-  <section id="contact" class="contact">
-    <div class="wrap rv">
-      <div class="sec-head"><span class="no">05</span><h2 class="serif">联系</h2></div>
-      <p>商务合作、系统定制、工具部署，先在 X 上私信我，说清你的需求和现状，我看到会回。</p>
-      <div class="cta"><a class="btn ink" href="https://x.com/gxiekun" target="_blank" rel="noopener">去 X 私信</a></div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <span><b>© 2026 爱折腾的昆哥</b> · kungeai.com</span>
-    <span>凡所发布，皆经亲测。</span>
-  </div>
-</footer>
-
-<script>
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.08});
-  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
-
-  /* Hero 终端打字动画：循环演示一条自动化流水线 */
-  (function(){
-    var el=document.getElementById('cmd'); if(!el) return;
-    var LINES=[
-      {h:'<span class="p">$</span> n8n run ai-radar.workflow', t:'$ n8n run ai-radar.workflow'},
-      {h:'抓取 4 路源 → 筛选 → 生成简报 <span class="ok">✓ 完成</span>', t:'抓取 4 路源 → 筛选 → 生成简报 ✓ 完成'},
-      {h:'<span class="p">$</span> skill build copy-humanize-zh', t:'$ skill build copy-humanize-zh'},
-      {h:'打包 → 本地实测 → 提审 <span class="ok">✓ 成品已出</span>', t:'打包 → 本地实测 → 提审 ✓ 成品已出'}
-    ];
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-      el.innerHTML=LINES.map(function(l){return l.h;}).join('<br>'); return;
-    }
-    var done=[], li=0;
-    function render(typing){
-      el.innerHTML=done.join('<br>')+(done.length&&typing!==null?'<br>':'')+(typing!==null?typing:'')+'<span class="cur"></span>';
-    }
-    function typeLine(){
-      var line=LINES[li], i=0;
-      (function step(){
-        if(i<=line.t.length){
-          render(line.t.slice(0,i).replace(/</g,'&lt;'));
-          i++; setTimeout(step, 46);
-        }else{
-          done.push(line.h); li++;
-          if(li>=LINES.length){
-            render(null);
-            setTimeout(function(){done=[];li=0;typeLine();},4600);
-          }else setTimeout(typeLine, 620);
-        }
-      })();
-    }
-    typeLine();
-  })();
-</script>
 </body>
 </html>
