@@ -1159,5 +1159,24 @@
     </div>
   </footer>
 
+
+<style>
+/* UI动效 2026-12-31: 借鉴开源动效库效果,原生实现零依赖 */
+:root{--ease-spring:cubic-bezier(.22,1.4,.36,1);--ease-out:cubic-bezier(.22,1,.36,1)}
+#readbar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#c9a24b,#e5c878);z-index:999}
+.site-header{backdrop-filter:blur(14px) saturate(1.6)!important;-webkit-backdrop-filter:blur(14px) saturate(1.6)!important;background:rgba(18,17,14,.72)!important}
+.hero-kicker,.hero-title,.hero-desc,.hero-actions{opacity:0;transform:translateY(18px);animation:rise .9s var(--ease-out) forwards}
+.hero-title{animation-delay:.12s}.hero-desc{animation-delay:.28s}.hero-actions{animation-delay:.44s}
+@keyframes rise{to{opacity:1;transform:none}}
+a,button{transition:transform .35s var(--ease-spring),opacity .2s}
+a:active,button:active{transform:scale(.97)}
+[class*=card]{transition:transform .45s var(--ease-spring),box-shadow .45s var(--ease-out)}
+[class*=card]:hover{transform:translateY(-4px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero-kicker,.hero-title,.hero-desc,.hero-actions{opacity:1;transform:none}}
+</style>
+<div id="readbar"></div>
+<script>
+addEventListener('scroll',function(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;document.getElementById('readbar').style.width=(m>0?h.scrollTop/m*100:0)+'%'},{passive:true});
+</script>
 </body>
 </html>
